@@ -11,6 +11,7 @@ INVESTMENT_HORIZON_YEARS = 20
 EXPECTED_ANNUAL_RETURN = 0.09
 ANNUAL_VOLATILITY = 0.15
 NUMBER_OF_SIMULATIONS = 10_000
+TARGET_WEALTH = 1_000_000
 
 total_months = INVESTMENT_HORIZON_YEARS * 12
 monthly_expected_return = (1 + EXPECTED_ANNUAL_RETURN) ** (1 / 12) - 1
@@ -33,6 +34,21 @@ for _ in range(NUMBER_OF_SIMULATIONS):
 
 simulations_df = pd.DataFrame(all_simulations).T
 
-print(simulations_df.shape)
 final_portfolio_values = simulations_df.iloc[-1]
-print(final_portfolio_values.describe())
+
+total_invested_capital = INITIAL_CAPITAL + MONTHLY_CONTRIBUTION * total_months
+mean_final_value = final_portfolio_values.mean()
+percentile_10 = final_portfolio_values.quantile(0.1)
+median_final_value = final_portfolio_values.median()
+percentile_90 = final_portfolio_values.quantile(0.9)
+
+prob_reaching_target = (final_portfolio_values >= TARGET_WEALTH).mean() 
+prob_of_loss = (final_portfolio_values < total_invested_capital).mean() 
+
+print(f"Probability of reaching target wealth: {prob_reaching_target:.2f}")
+print(f"Probability of loss: {prob_of_loss:.2f}")
+print(f"Total invested capital: ${total_invested_capital:,.2f}")
+print(f"Mean final portfolio value: ${mean_final_value:,.2f}")
+print(f"10th percentile final portfolio value: ${percentile_10:,.2f}")
+print(f"Median final portfolio value: ${median_final_value:,.2f}")  
+print(f"90th percentile final portfolio value: ${percentile_90:,.2f}")  
