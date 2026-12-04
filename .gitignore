@@ -1,0 +1,15 @@
+# Środowiska wirtualne
+.venv/
+venv/
+env/
+
+# Pliki tymczasowe Pythona
+__pycache__/
+*.py[cod]
+
+# Ustawienia lokalne VS Code
+.vscode/
+
+# Pliki systemowe
+.DS_Store
+Thumbs.db
